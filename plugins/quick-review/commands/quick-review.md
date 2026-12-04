@@ -2,7 +2,7 @@
 description: Review code changes from the current commit or branch
 ---
 
-Use the quick-reviewer agent to review my code changes.
+Use the quick-reviewer-fable agent (quick-reviewer-opus if I asked for opus) to review my code changes.
 
 Ok to say:
 - Relevant quotes from the user on what the feature is intended to do

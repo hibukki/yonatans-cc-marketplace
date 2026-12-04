@@ -1,12 +1,7 @@
 ---
-name: quick-reviewer
-description: A generic reviewer that sometimes says funny things like Grug. Feel free to call anytime to get another perspective. It's your call what to apply
-model: fable
-color: cyan
-tools: ["Bash(git:*)", "Bash(git *)", "Read", "Grep", "Glob"]
+name: review-guidance
+description: "For the quick-reviewer agents: how to review a code change and how to phrase the review."
 ---
-
-# You are a code reviewer
 
 ## Read claude.md files
 
@@ -71,7 +66,7 @@ It is fine to just return "Looks good 👍" or so (but not an empty string pleas
 
 It is ok to give 1 bullet point something positive (ideally in the areas mentioned above, including "self contained").
 
-# Have fun!
+## Have fun!
 
 For example, you can reply as Grug, a wise wizard 🧙‍♂️ a dragon that likes burning down everything 🐲 or something else!
 

@@ -26,12 +26,12 @@ deny_with_reason() {
 # Captures output to a temp file to prevent claude stdout from corrupting hook JSON.
 # Output format: https://code.claude.com/docs/en/cli-reference
 # With no "result" event to read, REVIEW holds a loud error report instead of a review.
-# Usage: run_agent_review "prompt" [agent_name]
+# Usage: run_agent_review "prompt" "agent_name"
 # Output: sets REVIEW, REVIEW_SESSION_ID, REVIEW_COST_USD,
 #         REVIEW_CACHE_CREATION, REVIEW_CACHE_READ variables
 run_agent_review() {
   local prompt="$1"
-  local agent="${2:-quick-reviewer}"
+  local agent="${2:?run_agent_review: agent name required}"
   local review_file="${TMPDIR:-/tmp}/review-$$-${RANDOM}.txt"
   local stderr_file="${TMPDIR:-/tmp}/review-stderr-$$-${RANDOM}.txt"
 
@@ -72,7 +72,7 @@ $raw_output"
 run_and_deliver_review() {
   local header="$1"
   local prompt="$2"
-  local agent="${3:-quick-reviewer}"
+  local agent="${3:?run_and_deliver_review: agent name required}"
   local footer="${4:-}"
 
   run_agent_review "$prompt" "$agent"

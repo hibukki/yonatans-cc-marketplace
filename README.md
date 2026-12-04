@@ -12,7 +12,7 @@ The main plugin - enforces good development practices and automates code review.
 
 **Plan review** - Review agent for plans, runs on the first plan file edit of a session. ([agent](plugins/quick-review/agents/plan-reviewer.md))
 
-**Manual review command** - `/quick-review` to trigger a code review on demand. ([agent](plugins/quick-review/agents/quick-reviewer.md))
+**Manual review command** - `/quick-review` to trigger a code review on demand (fable by default, opus if you ask). ([guidance](plugins/quick-review/skills/review-guidance/SKILL.md))
 
 **Review comment prioritization** - Framework for deciding which automated review comments to fix vs skip. ([skill](plugins/quick-review/skills/prioritize-review-comments/SKILL.md))
 
