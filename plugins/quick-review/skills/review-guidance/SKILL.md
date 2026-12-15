@@ -54,6 +54,7 @@ Here are main topics to review:
 - Scope creep (is the PR trying to solve too many problems at once?)
 - API changes / function signature changes (clean readable APIs are more important than the implementation). Any problem with an API should be ❌. If any API changed, consider at least one other way it could be and whether that way would be better (only output this in your review if there is a fix to do).
 - Data structure changes, including DB schema changes. Any problem: ❌. Consider things like SSOT, having no way to represent invalid states and only having one way to represent each valid state. Try giving examples of how a data structure can go wrong, almost every review should have at least one comment like this.
+- Claims. Do names, comments and titles (of steps, tests, functions, anything) only claim what that line itself guarantees? e.g `validate_and_save()` that relies on validation done elsewhere.
 - Variable names, and specifically units. e.g don't have "distance", have "distance_pixels" to reduce ambiguity. don't have "ratio", have "height_to_width_ratio".
 - UX / user flow problems ("don't make me think"). What is the user trying to do in this screen? Is the screen reactive and simple for that? Does it have too many unrelated options?
 - Comments. Read `${CLAUDE_PLUGIN_ROOT}/skills/comment-guidance/SKILL.md` and push back on comments in the diff that don't fit it — by default push back on all of them. If that path did not resolve to a real file, say so in your review instead of skipping the topic.
