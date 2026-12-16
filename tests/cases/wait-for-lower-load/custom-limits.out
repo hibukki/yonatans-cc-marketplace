@@ -1,0 +1,2 @@
+Waiting for CPU below 100% and RAM below 65% for 0 min (giving up after 180 min). Now: CPU 95% (1-minute load average 9.50 over 10 cores), RAM 60% (macOS memory pressure: 40% free)
+Load stayed below the limits after 0 min. Now: CPU 95% (1-minute load average 9.50 over 10 cores), RAM 60% (macOS memory pressure: 40% free)

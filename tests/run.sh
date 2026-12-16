@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Golden-file tests for the quick-review hooks.
+# Golden-file tests for the quick-review hooks and scripts.
 #
-# tests/cases/<hook>/<case>.in       stdin for hooks/<hook>.sh
-# tests/cases/<hook>/<case>.out      expected stdout
+# tests/cases/<name>/<case>.in       stdin for hooks/<name>.sh or scripts/<name>.sh
+# tests/cases/<name>/<case>.out      expected stdout and stderr, then "[exit N]" when N isn't 0
+# tests/cases/<name>/<case>.args     optional, the command-line arguments
 # tests/cases/<hook>/<case>.before.sh   optional, sourced first (cwd is a fresh
 #                                       temp dir which is also $TMPDIR)
 # tests/cases/<hook>/<case>.after.sh    optional, sourced last; its stdout is
@@ -13,7 +14,7 @@
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-HOOKS_DIR="$REPO_ROOT/plugins/quick-review/hooks"
+PLUGIN_DIR="$REPO_ROOT/plugins/quick-review"
 
 passed=0
 failed=0
@@ -21,7 +22,10 @@ failed=0
 for case_file in "$REPO_ROOT"/tests/cases/*/*.in; do
   hook=$(basename "$(dirname "$case_file")")
   case_name="$hook/$(basename "$case_file" .in)"
-  hook_script="$HOOKS_DIR/$hook.sh"
+  hook_script="$PLUGIN_DIR/hooks/$hook.sh"
+  [[ -f "$hook_script" ]] || hook_script="$PLUGIN_DIR/scripts/$hook.sh"
+  args=()
+  [[ -f "${case_file%.in}.args" ]] && read -ra args < "${case_file%.in}.args"
   expected_file="${case_file%.in}.out"
 
   for required in "$hook_script" "$expected_file"; do
@@ -39,7 +43,9 @@ for case_file in "$REPO_ROOT"/tests/cases/*/*.in; do
     before="${case_file%.in}.before.sh"
     after="${case_file%.in}.after.sh"
     [[ -f "$before" ]] && source "$before"
-    sed "s|__WORK_DIR__|$work_dir|g" "$case_file" | bash "$hook_script"
+    exit_code=0
+    sed "s|__WORK_DIR__|$work_dir|g" "$case_file" | bash "$hook_script" ${args[@]+"${args[@]}"} 2>&1 || exit_code=$?
+    (( exit_code == 0 )) || echo "[exit $exit_code]"
     [[ -f "$after" ]] && source "$after"
   )
   rm -rf "$work_dir"

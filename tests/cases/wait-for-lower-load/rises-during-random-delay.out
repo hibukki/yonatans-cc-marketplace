@@ -1,0 +1,2 @@
+Waiting for CPU below 70% and RAM below 70% for 1 min (giving up after 180 min). Now: CPU 20% (1-minute load average 2.00 over 10 cores), RAM 50% (macOS memory pressure: 50% free)
+Load stayed below the limits after 2 min. Now: CPU 20% (1-minute load average 2.00 over 10 cores), RAM 50% (macOS memory pressure: 50% free)
