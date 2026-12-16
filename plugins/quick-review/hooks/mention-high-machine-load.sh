@@ -18,7 +18,4 @@ if (( CPU_LOAD_PERCENT < CPU_PERCENT_WORTH_MENTIONING && RAM_PRESSURE_PERCENT < 
   exit 0
 fi
 
-wait_script="$CLAUDE_PLUGIN_ROOT/scripts/wait-for-lower-load.sh"
-
-add_context_for_claude "$hook_event_name" "Machine load is high: ${MACHINE_LOAD_SUMMARY}.
-To wait for it to drop, e.g. before starting more subagents: \`bash $wait_script --help\`"
+add_context_for_claude "$hook_event_name" "High machine load: CPU ${CPU_LOAD_PERCENT}%, RAM ${RAM_PRESSURE_PERCENT}%. See /quick-review:machine-load"
