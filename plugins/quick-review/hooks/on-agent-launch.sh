@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+CPU_PERCENT_WORTH_MENTIONING=90
 RAM_PERCENT_WORTH_MENTIONING=80
 
 [[ "$(uname)" == "Darwin" ]] || exit 0
@@ -11,7 +12,7 @@ require_jq_or_exit
 
 read_machine_load
 
-if (( RAM_PRESSURE_PERCENT < RAM_PERCENT_WORTH_MENTIONING )); then
+if (( CPU_LOAD_PERCENT < CPU_PERCENT_WORTH_MENTIONING && RAM_PRESSURE_PERCENT < RAM_PERCENT_WORTH_MENTIONING )); then
   exit 0
 fi
 
