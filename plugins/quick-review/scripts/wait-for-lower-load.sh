@@ -3,8 +3,8 @@ set -euo pipefail
 
 SECONDS_BETWEEN_CHECKS=15
 SECONDS_BETWEEN_PROGRESS_LINES=600
-# Why a random delay before returning: several waiting sessions see the load drop
-# at the same check and would otherwise all start their work at once.
+# Why a random delay, then a fresh check, before returning: several waiting sessions
+# see the load drop at the same time; the first to start raises it for the rest.
 MAX_RANDOM_START_DELAY_SECONDS=60
 
 cpu_below_percent=70
@@ -64,18 +64,26 @@ limits="CPU below ${cpu_below_percent}% and RAM below ${ram_below_percent}% for 
 read_machine_load
 echo "Waiting for ${limits} (giving up after ${give_up_after_minutes} min). Now: ${MACHINE_LOAD_SUMMARY}"
 
-# Why time is counted in sleeps rather than read from a clock: keeps the
-# script testable with a stubbed `sleep`; the drift is a few seconds per hour.
+# Why time is counted in check intervals rather than read from a clock: keeps the
+# script testable with a stubbed `sleep`. It leaves out the random start delays
+# and the time spent measuring, a few seconds per hour.
+load_is_below_limits() {
+  read_machine_load
+  (( CPU_LOAD_PERCENT < cpu_below_percent && RAM_PRESSURE_PERCENT < ram_below_percent ))
+}
+
 waited_seconds=0
 below_since_seconds=-1
 while true; do
-  read_machine_load
-  if (( CPU_LOAD_PERCENT < cpu_below_percent && RAM_PRESSURE_PERCENT < ram_below_percent )); then
+  if load_is_below_limits; then
     (( below_since_seconds >= 0 )) || below_since_seconds=$waited_seconds
     if (( waited_seconds - below_since_seconds >= below_for_minutes * 60 )); then
       sleep $((RANDOM % (MAX_RANDOM_START_DELAY_SECONDS + 1)))
-      echo "Load stayed below the limits after $((waited_seconds / 60)) min. Now: ${MACHINE_LOAD_SUMMARY}"
-      exit 0
+      if load_is_below_limits; then
+        echo "Load stayed below the limits after $((waited_seconds / 60)) min. Now: ${MACHINE_LOAD_SUMMARY}"
+        exit 0
+      fi
+      below_since_seconds=-1
     fi
   else
     below_since_seconds=-1

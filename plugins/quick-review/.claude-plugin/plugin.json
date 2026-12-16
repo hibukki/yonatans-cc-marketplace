@@ -1,6 +1,6 @@
 {
   "name": "quick-review",
-  "version": "0.5.378",
+  "version": "0.5.379",
   "description": "Plan reviews, code-quality nudges, and guardrails",
   "hooks": {
     "SessionStart": [
