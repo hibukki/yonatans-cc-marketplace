@@ -1,6 +1,6 @@
 {
   "name": "quick-review",
-  "version": "0.5.382",
+  "version": "0.5.383",
   "description": "Plan reviews, code-quality nudges, and guardrails",
   "hooks": {
     "SessionStart": [
@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/on-agent-launch.sh"
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/mention-high-machine-load.sh"
           }
         ]
       },
@@ -111,6 +111,16 @@
           {
             "type": "command",
             "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/on-stop.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/mention-high-machine-load.sh"
           }
         ]
       }

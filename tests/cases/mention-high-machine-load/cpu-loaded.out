@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "additionalContext": "Machine load is high: CPU 95% (1-minute load average 9.50 over 10 cores), RAM 60% (macOS memory pressure: 40% free).\nTo wait for it to drop, e.g. before starting more subagents: `bash /plugin-root/scripts/wait-for-lower-load.sh --help`"
+  }
+}
