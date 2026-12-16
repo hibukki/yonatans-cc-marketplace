@@ -1,6 +1,0 @@
-{
-  "hookSpecificOutput": {
-    "hookEventName": "PreToolUse",
-    "additionalContext": "Machine load when this launch started: CPU 20% (1-minute load average 2.00 over 10 cores), RAM 85% (macOS memory pressure: 15% free).\nThe launch was not blocked. `bash /plugin-root/scripts/wait-for-lower-load.sh` waits until CPU and RAM stay below given percentages (see --help for the limits and defaults), then exits 0, or exits 1 when it gives up. As a background Bash command it costs nothing while waiting. Whether waiting fits depends on how urgent this task is and on what the user asked for."
-  }
-}

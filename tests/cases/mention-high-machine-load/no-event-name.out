@@ -1,0 +1,2 @@
+mention-high-machine-load.sh: hook input has no hook_event_name
+[exit 1]

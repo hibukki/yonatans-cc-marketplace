@@ -1,0 +1,1 @@
+{"session_id":"a1","tool_name":"Agent","tool_input":{"prompt":"Run the tests","description":"Run tests","subagent_type":"general-purpose"},"hook_event_name":"PreToolUse"}

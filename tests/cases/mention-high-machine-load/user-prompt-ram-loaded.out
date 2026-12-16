@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "UserPromptSubmit",
+    "additionalContext": "Machine load is high: CPU 20% (1-minute load average 2.00 over 10 cores), RAM 85% (macOS memory pressure: 15% free).\nTo wait for it to drop, e.g. before starting more subagents: `bash /plugin-root/scripts/wait-for-lower-load.sh --help`"
+  }
+}

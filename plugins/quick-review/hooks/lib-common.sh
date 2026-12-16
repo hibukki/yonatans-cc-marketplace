@@ -126,25 +126,19 @@ extract_user_quotes() {
     else . end // ""] | join("\n---\n")' "$transcript" 2>/dev/null || true
 }
 
-# Output PostToolUse JSON adding context for Claude (not shown to the user)
 # Usage: post_tool_context "message"
 post_tool_context() {
-  jq -n --arg msg "$1" '{
-    hookSpecificOutput: {
-      hookEventName: "PostToolUse",
-      additionalContext: $msg
-    }
-  }'
+  add_context_for_claude "PostToolUse" "$1"
 }
 
-# Output PreToolUse JSON adding context for Claude without deciding anything:
-# the tool runs, and Claude reads the message next to its result.
+# Output JSON adding context for Claude without deciding anything: the tool or
+# prompt goes ahead, and Claude reads the message next to it.
 # https://code.claude.com/docs/en/hooks#add-context-for-claude
-# Usage: pre_tool_context "message"
-pre_tool_context() {
-  jq -n --arg msg "$1" '{
+# Usage: add_context_for_claude "PreToolUse|UserPromptSubmit|..." "message"
+add_context_for_claude() {
+  jq -n --arg event "$1" --arg msg "$2" '{
     hookSpecificOutput: {
-      hookEventName: "PreToolUse",
+      hookEventName: $event,
       additionalContext: $msg
     }
   }'
