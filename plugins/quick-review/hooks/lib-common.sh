@@ -137,6 +137,19 @@ post_tool_context() {
   }'
 }
 
+# Output PreToolUse JSON adding context for Claude without deciding anything:
+# the tool runs, and Claude reads the message next to its result.
+# https://code.claude.com/docs/en/hooks#add-context-for-claude
+# Usage: pre_tool_context "message"
+pre_tool_context() {
+  jq -n --arg msg "$1" '{
+    hookSpecificOutput: {
+      hookEventName: "PreToolUse",
+      additionalContext: $msg
+    }
+  }'
+}
+
 # Output hook JSON to deliver a review visible to both user and Claude.
 # systemMessage = shown to user, additionalContext = shown to Claude, so the
 # cost line reaches the user without spending Claude's context on it.

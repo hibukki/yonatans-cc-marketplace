@@ -1,6 +1,6 @@
 {
   "name": "quick-review",
-  "version": "0.5.377",
+  "version": "0.5.378",
   "description": "Plan reviews, code-quality nudges, and guardrails",
   "hooks": {
     "SessionStart": [
@@ -33,6 +33,15 @@
           {
             "type": "command",
             "command": "echo '{\"additionalContext\": \"Tip: Use TodoWrite to break down the plan into trackable tasks.\"}'"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/on-agent-launch.sh"
           }
         ]
       },
