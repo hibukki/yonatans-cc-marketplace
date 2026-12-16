@@ -40,7 +40,7 @@ The main plugin - enforces good development practices and automates code review.
 
 **WebFetch tip** - Remind Claude it can download the file instead.
 
-**Machine load** (macOS) - Launching a subagent or workflow while CPU or RAM is high tells Claude the numbers, after the launch (never blocks), and points at [`wait-for-lower-load.sh`](plugins/quick-review/scripts/wait-for-lower-load.sh) to wait for lower load.
+**Machine load** (macOS) - Launching a subagent or workflow while RAM is high tells Claude the numbers, after the launch (never blocks), and points at [`wait-for-lower-load.sh`](plugins/quick-review/scripts/wait-for-lower-load.sh) to wait for lower load.
 
 #### Other
 
