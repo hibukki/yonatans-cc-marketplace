@@ -1,0 +1,2 @@
+wait-for-lower-load.sh only knows how to measure load on macOS, this is Linux
+[exit 2]

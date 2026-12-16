@@ -1,0 +1,1 @@
+--cpu-below 100 --ram-below 65 --below-for-minutes 0
