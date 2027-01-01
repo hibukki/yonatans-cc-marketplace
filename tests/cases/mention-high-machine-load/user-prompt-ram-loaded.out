@@ -1,6 +1,6 @@
 {
   "hookSpecificOutput": {
     "hookEventName": "UserPromptSubmit",
-    "additionalContext": "High machine load: CPU 20%, RAM 85%. See /quick-review:machine-load"
+    "additionalContext": "High machine load: CPU 20%, RAM 85%. Consider using cloud subagents instead. See /quick-review:machine-load"
   }
 }

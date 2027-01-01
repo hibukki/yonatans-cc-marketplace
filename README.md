@@ -40,7 +40,7 @@ The main plugin - enforces good development practices and automates code review.
 
 **WebFetch tip** - Remind Claude it can download the file instead.
 
-**Machine load** (macOS) - When CPU or RAM is high, Claude gets a one-line note with each user message and each subagent/workflow launch (never blocks), pointing at `/machine-load`: the load, the programs using the most, and how to wait for lower load. ([skill](plugins/quick-review/skills/machine-load/SKILL.md))
+**Machine load** (macOS) - When CPU or RAM is high, Claude gets a one-line note with each user message and each subagent/workflow launch (never blocks), pointing at `/machine-load`: the load, the programs using the most, how to wait for lower load, and using cloud subagents instead. ([skill](plugins/quick-review/skills/machine-load/SKILL.md))
 
 #### Other
 
