@@ -18,4 +18,4 @@ if (( CPU_LOAD_PERCENT < CPU_PERCENT_WORTH_MENTIONING && RAM_PRESSURE_PERCENT < 
   exit 0
 fi
 
-add_context_for_claude "$hook_event_name" "High machine load: CPU ${CPU_LOAD_PERCENT}%, RAM ${RAM_PRESSURE_PERCENT}%. See /quick-review:machine-load"
+add_context_for_claude "$hook_event_name" "High machine load: CPU ${CPU_LOAD_PERCENT}%, RAM ${RAM_PRESSURE_PERCENT}%. Consider using cloud subagents instead. See /quick-review:machine-load"
