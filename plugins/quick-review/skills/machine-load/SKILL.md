@@ -10,9 +10,11 @@ allowed-tools: Bash("${CLAUDE_PLUGIN_ROOT}/scripts/machine-load.sh"), Bash("${CL
 
 ## Cloud subagents
 
-The Agent tool's `isolation: "remote"`, where available, runs the subagent on a cloud VM instead of this Mac. There's [no separate charge for the VM](https://code.claude.com/docs/en/claude-code-on-the-web), and model usage counts toward the plan's limits as usual.
+The Agent tool's `isolation: "remote"`, where available, runs the subagent on a cloud VM instead of this Mac. There's no separate charge for the VM, and model usage counts toward the plan's limits as usual.
 
-It works on its own clone of the repo, so push the commits it needs first. Keep work that needs this machine (uncommitted changes, local files or apps) here.
+It works on its own clone of the repo, so push the commits it needs first. Work that needs this machine (uncommitted changes, local files or apps) should stay on the Mac. But consider talking to the user about solving that problem, to support cloud agents in more cases.
+
+Docs: [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) (setup scripts, environment variables, network access).
 
 ## Waiting for lower load
 
